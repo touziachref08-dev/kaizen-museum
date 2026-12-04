@@ -42,19 +42,17 @@ initialiser et pousser le projet depuis ce dossier :
 
 Remplacer `OWNER/REPOSITORY` par le chemin réel du dépôt.
 
-Le workflow `.github/workflows/ci.yml` lance les tests, produit `coverage.xml` et envoie
-la couverture à SonarCloud. Pour l'activer :
+Le workflow `.github/workflows/ci.yml` lance les tests et produit `coverage.xml`.
+Le workflow Toyota généré à l'inscription exécute le contrôle de conformité, les tests,
+l'analyse SonarCloud et les autres contrôles du défi.
 
-1. Importer le dépôt GitHub dans SonarCloud et désactiver l'analyse automatique.
-2. Créer un token SonarCloud et l'enregistrer dans GitHub > Settings > Secrets and variables
-   > Actions > Secrets sous le nom `SONAR_TOKEN`. Ne jamais le mettre dans le code.
-3. Ajouter les variables Actions `SONAR_ORGANIZATION` et `SONAR_PROJECT_KEY`, avec les
-   clés exactes affichées dans la configuration du projet SonarCloud.
-4. Copier le fichier d'inscription Toyota généré dans `.github/workflows/` sans le modifier.
-   Ce fichier doit être obtenu auprès du service d'inscription ; il n'est pas inclus dans le ZIP.
-5. Pousser sur `main` et vérifier que le workflow `quality-gate` réussit dans l'onglet Actions.
-6. Après un premier passage réussi, protéger `main` dans GitHub et exiger le contrôle `quality-gate`.
-   Créer les futures modifications par branche et Pull Request.
+1. Enregistrer le token SonarCloud comme secret `SONAR_TOKEN` dans GitHub > Settings >
+   Secrets and variables > Actions. Ne jamais le mettre dans le code.
+2. Copier le fichier d'appel personnalisé émis par le bot dans `.github/workflows/` sans
+   le modifier : son empreinte est vérifiée à chaque exécution.
+3. Pousser sur `main` et vérifier les contrôles des deux workflows dans l'onglet Actions.
+4. Après un premier passage réussi, protéger `main` dans GitHub et exiger les contrôles
+   réussis du CI et du workflow Toyota. Créer les futures modifications par branche et Pull Request.
 
 ## 3. Historique Git
 

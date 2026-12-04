@@ -1,0 +1,17 @@
+name: "TPS Challenge — Appel de l'usine qualité"
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+jobs:
+  tps-challenge:
+    uses: Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1
+    with:
+      team-name: "Kaizen Warriors"
+      identity-hash: "7a2305095770df052d59048f484a92fcdce331bdecfba46291dc1631ca7646ea"
+      sonar-org: "123456"
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
