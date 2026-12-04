@@ -4,7 +4,10 @@ import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
-from app.models.invention import Invention, Salle
+from ..models.invention import Invention, Salle
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+SCHEMA_PATH = PROJECT_ROOT / "database" / "schema.sql"
 
 SALLES = (
     Salle("securite", "Sécurité", "Protéger les personnes avant que l'accident arrive."),
@@ -71,7 +74,7 @@ class InventionRepository:
     """Initialise le catalogue et fournit des lectures depuis SQLite."""
 
     def __init__(self, inventions=INVENTIONS, salles=SALLES, database_path=None):
-        default_path = Path(__file__).resolve().parents[2] / "instance" / "museum.sqlite3"
+        default_path = PROJECT_ROOT / "database" / "museum.sqlite3"
         self._database_path = Path(database_path or default_path)
         self._inventions = tuple(inventions)
         self._salles = tuple(salles)
@@ -94,24 +97,7 @@ class InventionRepository:
 
     def _initialiser(self):
         with self._connexion() as connexion:
-            connexion.executescript(
-                """
-                CREATE TABLE IF NOT EXISTS salles (
-                    code TEXT PRIMARY KEY,
-                    nom TEXT NOT NULL,
-                    description TEXT NOT NULL
-                );
-                CREATE TABLE IF NOT EXISTS inventions (
-                    code TEXT PRIMARY KEY,
-                    titre TEXT NOT NULL,
-                    annee INTEGER NOT NULL CHECK (annee BETWEEN 2006 AND 2046),
-                    salle TEXT NOT NULL REFERENCES salles(code),
-                    resume TEXT NOT NULL,
-                    impact TEXT NOT NULL,
-                    fiction INTEGER NOT NULL CHECK (fiction IN (0, 1))
-                );
-                """
-            )
+            connexion.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
             connexion.executemany(
                 "INSERT OR IGNORE INTO salles (code, nom, description) VALUES (?, ?, ?)",
                 ((s.code, s.nom, s.description) for s in self._salles),

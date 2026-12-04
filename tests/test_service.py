@@ -3,9 +3,9 @@ import sqlite3
 
 import pytest
 
-from app.models.invention import Invention
-from app.repositories.invention_repository import InventionRepository
-from app.services.museum_service import MuseumService
+from backend.app.models.invention import Invention
+from backend.app.repositories.invention_repository import InventionRepository
+from backend.app.services.museum_service import MuseumService
 
 
 @pytest.fixture

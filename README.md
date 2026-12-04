@@ -1,18 +1,20 @@
 # Kaizen Museum
 
 Musée des réussites de l'Humanité (2006-2046), salles Sécurité, Qualité, Kaizen.
-Architecture MVC avec Flask.
+Architecture MVC avec Flask, présentation Jinja/CSS et persistance SQLite.
 
-    app/models        Modèle : Salle, Invention
-    app/repositories  Accès au catalogue SQLite
-    app/services      Règles métier
-    app/controllers   Routes (Contrôleur)
-    app/templates     Pages (Vue)
-    app/static        Thème et design
-    tests             Tests pytest
+    backend/app/models        Modèle : Salle, Invention
+    backend/app/repositories  Accès au catalogue SQLite
+    backend/app/services      Règles métier
+    backend/app/controllers   Routes (Contrôleur)
+    frontend/templates       Pages Jinja (Vue)
+    frontend/static          Thème et design
+    database/schema.sql      Schéma SQLite
+    database/museum.sqlite3  Base locale générée au premier lancement
+    tests                    Tests pytest
 
-Le catalogue est initialisé dans `instance/museum.sqlite3` au premier lancement.
-La base est locale et ignorée par Git. La recherche permet de filtrer par salle et par année.
+Le catalogue est initialisé dans `database/museum.sqlite3` au premier lancement.
+La base générée est locale et ignorée par Git. La recherche permet de filtrer par salle et par année.
 
 ## 1. Lancer en local (Python 3.11 ou plus)
 
@@ -20,14 +22,14 @@ Windows (PowerShell) :
 
     py -m venv .venv
     .venv\Scripts\python -m pip install -r requirements.txt pytest pytest-cov
-    .venv\Scripts\python -m pytest --cov
+    .venv\Scripts\python -m pytest --cov=backend.app
     .venv\Scripts\python run.py
 
 Linux / macOS :
 
     python3 -m venv .venv
     .venv/bin/python -m pip install -r requirements.txt pytest pytest-cov
-    .venv/bin/python -m pytest --cov
+    .venv/bin/python -m pytest --cov=backend.app
     .venv/bin/python run.py
 
 Ouvrir http://127.0.0.1:5000
