@@ -1,6 +1,6 @@
 import pytest
 
-from app import create_app
+from backend.app import create_app
 
 
 @pytest.fixture(name="client")
@@ -52,3 +52,7 @@ def test_entetes_de_securite(client):
     entetes = client.get("/").headers
     assert entetes["X-Content-Type-Options"] == "nosniff"
     assert "default-src 'self'" in entetes["Content-Security-Policy"]
+
+
+def test_feuille_de_style_disponible(client):
+    assert client.get("/static/css/style.css").status_code == 200

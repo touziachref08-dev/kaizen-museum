@@ -32,4 +32,4 @@ jobs:
           python -m pip install -r requirements.txt pytest pytest-cov
 
       - name: Run tests and generate coverage
-        run: python -m pytest --cov=app --cov-report=term-missing --cov-report=xml:coverage.xml
+        run: python -m pytest --cov=backend.app --cov-report=term-missing --cov-report=xml:coverage.xml

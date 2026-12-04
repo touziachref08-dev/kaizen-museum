@@ -1,8 +1,7 @@
-"""Point d'entrée local."""
+"""Point d'entrée historique conservé pour le lancement local."""
 
-from app import create_app
+from backend.run import main
 
-app = create_app()
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000)
+    main()

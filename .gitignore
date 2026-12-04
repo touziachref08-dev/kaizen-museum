@@ -5,3 +5,6 @@ __pycache__/
 coverage.xml
 .env
 instance/
+database/*.sqlite3
+database/*.sqlite3-shm
+database/*.sqlite3-wal
