@@ -11,6 +11,11 @@
     <option value="">Toutes</option>
     {% for s in salles %}<option value="{{ s.code }}" {% if s.code == salle_active %}selected{% endif %}>{{ s.nom }}</option>{% endfor %}
   </select>
+  <label for="annee">Année</label>
+  <select id="annee" name="annee">
+    <option value="">Toutes</option>
+    {% for annee in annees %}<option value="{{ annee }}" {% if annee == annee_active %}selected{% endif %}>{{ annee }}</option>{% endfor %}
+  </select>
   <button class="bouton" type="submit">Filtrer</button>
 </form>
 <p role="status">{{ inventions|length }} résultat(s)</p>

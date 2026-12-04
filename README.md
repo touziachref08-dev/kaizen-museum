@@ -4,12 +4,15 @@ Musée des réussites de l'Humanité (2006-2046), salles Sécurité, Qualité, K
 Architecture MVC avec Flask.
 
     app/models        Modèle : Salle, Invention
-    app/repositories  Données en mémoire
+    app/repositories  Accès au catalogue SQLite
     app/services      Règles métier
     app/controllers   Routes (Contrôleur)
     app/templates     Pages (Vue)
     app/static        Thème et design
     tests             Tests pytest
+
+Le catalogue est initialisé dans `instance/museum.sqlite3` au premier lancement.
+La base est locale et ignorée par Git. La recherche permet de filtrer par salle et par année.
 
 ## 1. Lancer en local (Python 3.11 ou plus)
 
@@ -42,7 +45,8 @@ initialiser et pousser le projet depuis ce dossier :
 
 Remplacer `OWNER/REPOSITORY` par le chemin réel du dépôt.
 
-Le workflow `.github/workflows/ci.yml` lance les tests et produit `coverage.xml`.
+Le workflow `.github/workflows/ci.yml` lance les tests avec `pytest-cov` et produit
+`coverage.xml`. JaCoCo ne s'applique pas à cette application Python.
 Le workflow Toyota généré à l'inscription exécute le contrôle de conformité, les tests,
 l'analyse SonarCloud et les autres contrôles du défi.
 

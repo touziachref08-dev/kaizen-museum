@@ -1,4 +1,8 @@
-"""Collection en mémoire, sans base de données."""
+"""Accès SQLite aux salles et aux inventions du musée."""
+
+import sqlite3
+from contextlib import contextmanager
+from pathlib import Path
 
 from app.models.invention import Invention, Salle
 
@@ -64,14 +68,107 @@ INVENTIONS = (
 
 
 class InventionRepository:
-    """Lecture seule des salles et des inventions."""
+    """Initialise le catalogue et fournit des lectures depuis SQLite."""
 
-    def __init__(self, inventions=INVENTIONS, salles=SALLES):
+    def __init__(self, inventions=INVENTIONS, salles=SALLES, database_path=None):
+        default_path = Path(__file__).resolve().parents[2] / "instance" / "museum.sqlite3"
+        self._database_path = Path(database_path or default_path)
         self._inventions = tuple(inventions)
         self._salles = tuple(salles)
+        self._initialiser()
+
+    @contextmanager
+    def _connexion(self):
+        self._database_path.parent.mkdir(parents=True, exist_ok=True)
+        connexion = sqlite3.connect(self._database_path)
+        connexion.row_factory = sqlite3.Row
+        connexion.execute("PRAGMA foreign_keys = ON")
+        try:
+            yield connexion
+            connexion.commit()
+        except Exception:
+            connexion.rollback()
+            raise
+        finally:
+            connexion.close()
+
+    def _initialiser(self):
+        with self._connexion() as connexion:
+            connexion.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS salles (
+                    code TEXT PRIMARY KEY,
+                    nom TEXT NOT NULL,
+                    description TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS inventions (
+                    code TEXT PRIMARY KEY,
+                    titre TEXT NOT NULL,
+                    annee INTEGER NOT NULL CHECK (annee BETWEEN 2006 AND 2046),
+                    salle TEXT NOT NULL REFERENCES salles(code),
+                    resume TEXT NOT NULL,
+                    impact TEXT NOT NULL,
+                    fiction INTEGER NOT NULL CHECK (fiction IN (0, 1))
+                );
+                """
+            )
+            connexion.executemany(
+                "INSERT OR IGNORE INTO salles (code, nom, description) VALUES (?, ?, ?)",
+                ((s.code, s.nom, s.description) for s in self._salles),
+            )
+            connexion.executemany(
+                """
+                INSERT OR IGNORE INTO inventions
+                    (code, titre, annee, salle, resume, impact, fiction)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    (
+                        i.code,
+                        i.titre,
+                        i.annee,
+                        i.salle,
+                        i.resume,
+                        i.impact,
+                        int(i.fiction),
+                    )
+                    for i in self._inventions
+                ),
+            )
 
     def inventions(self):
-        return self._inventions
+        with self._connexion() as connexion:
+            lignes = connexion.execute(
+                "SELECT code, titre, annee, salle, resume, impact, fiction "
+                "FROM inventions ORDER BY annee, titre"
+            ).fetchall()
+        return tuple(
+            Invention(
+                ligne["code"],
+                ligne["titre"],
+                ligne["annee"],
+                ligne["salle"],
+                ligne["resume"],
+                ligne["impact"],
+                bool(ligne["fiction"]),
+            )
+            for ligne in lignes
+        )
 
     def salles(self):
-        return self._salles
+        with self._connexion() as connexion:
+            lignes = connexion.execute(
+                """
+                SELECT code, nom, description FROM salles
+                ORDER BY CASE code
+                    WHEN 'securite' THEN 0
+                    WHEN 'qualite' THEN 1
+                    WHEN 'kaizen' THEN 2
+                    ELSE 3
+                END, code
+                """
+            ).fetchall()
+        return tuple(
+            Salle(ligne["code"], ligne["nom"], ligne["description"])
+            for ligne in lignes
+        )

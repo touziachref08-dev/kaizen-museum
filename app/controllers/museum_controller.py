@@ -19,14 +19,22 @@ def creer_blueprint(service):
     def frise():
         texte = request.args.get("q", "")[:LONGUEUR_MAX]
         salle = request.args.get("salle", "")
+        annee_param = request.args.get("annee", "").strip()
+        if annee_param and not annee_param.isdecimal():
+            abort(400)
+        annee = int(annee_param) if annee_param else None
+        if annee is not None and not 2006 <= annee <= 2046:
+            abort(400)
         if salle and service.salle(salle) is None:
             abort(404)
         return render_template(
             "frise.html",
-            inventions=service.rechercher(texte, salle),
+            inventions=service.rechercher(texte, salle, annee),
             salles=service.salles(),
+            annees=service.annees(),
             texte=texte,
             salle_active=salle,
+            annee_active=annee,
         )
 
     @pages.get("/salles/<code>")
