@@ -4,8 +4,14 @@ from app import create_app
 
 
 @pytest.fixture(name="client")
-def fixture_client():
-    return create_app().test_client()
+def fixture_client(tmp_path):
+    app = create_app(
+        {
+            "TESTING": True,
+            "DATABASE": str(tmp_path / "museum.sqlite3"),
+        }
+    )
+    return app.test_client()
 
 
 @pytest.mark.parametrize("url", [
@@ -24,6 +30,17 @@ def test_pages_introuvables(client, url):
 
 def test_recherche_sans_resultat(client):
     assert "Aucune réussite" in client.get("/frise?q=zzzz").get_data(as_text=True)
+
+
+def test_filtre_par_annee(client):
+    page = client.get("/frise?annee=2013").get_data(as_text=True)
+    assert "Docker" in page
+    assert "GitHub" not in page
+
+
+@pytest.mark.parametrize("annee", ["abc", "2005", "2047"])
+def test_annee_invalide(client, annee):
+    assert client.get(f"/frise?annee={annee}").status_code == 400
 
 
 def test_saisie_echappee(client):

@@ -1,5 +1,6 @@
 """Application Kaizen Museum (MVC)."""
 
+import os
 import secrets
 
 from flask import Flask, render_template
@@ -16,12 +17,19 @@ ENTETES = {
 }
 
 
-def create_app():
+def create_app(test_config=None):
     """Fabrique de l'application."""
-    app = Flask(__name__)
-    app.config["SECRET_KEY"] = secrets.token_hex(32)
+    app = Flask(__name__, instance_relative_config=True)
+    app.config.from_mapping(
+        SECRET_KEY=secrets.token_hex(32),
+        DATABASE=os.path.join(app.instance_path, "museum.sqlite3"),
+    )
+    if test_config is not None:
+        app.config.update(test_config)
+    os.makedirs(app.instance_path, exist_ok=True)
     CSRFProtect(app)
-    app.register_blueprint(creer_blueprint(MuseumService(InventionRepository())))
+    repository = InventionRepository(database_path=app.config["DATABASE"])
+    app.register_blueprint(creer_blueprint(MuseumService(repository)))
 
     @app.after_request
     def securiser(reponse):
