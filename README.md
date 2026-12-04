@@ -11,7 +11,7 @@ Architecture MVC avec Flask.
     app/static        Thème et design
     tests             Tests pytest
 
-## 1. Lancer en local (Python 3.10 ou plus)
+## 1. Lancer en local (Python 3.11 ou plus)
 
 Windows (PowerShell) :
 
