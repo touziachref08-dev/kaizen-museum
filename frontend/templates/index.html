@@ -1,23 +1,46 @@
 {% extends "base.html" %}
 {% block contenu %}
-<section class="hero">
-  <p class="sur">Retour de 2046</p>
-  <h1>Le musée des réussites qui nous protègent</h1>
-  <p>Nous revenons du futur avec une certitude : les grands progrès naissent de petites améliorations répétées.</p>
-  <a class="bouton" href="{{ url_for('museum.visite') }}">Commencer la visite</a>
+<section class="hero hero-accueil">
+  <div class="hero-texte">
+    <p class="sur">Retour de 2046 · Carnet de mission</p>
+    <h1>Le musée des réussites qui <em>nous protègent.</em></h1>
+    <p class="hero-intro">Nous revenons du futur avec une certitude : les grands progrès naissent de petites améliorations répétées. Découvrez les idées qui rendent le monde plus sûr, plus fiable et meilleur, pas à pas.</p>
+    <div class="hero-actions">
+      <a class="bouton" href="{{ url_for('museum.visite') }}">Commencer la visite <span aria-hidden="true">→</span></a>
+      <a class="hero-secondaire" href="{{ url_for('museum.frise') }}">Explorer la frise <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <span class="visuel-cercle"></span>
+    <p class="visuel-annee">2046</p>
+    <div class="visuel-legende"><span>SÉCURITÉ · QUALITÉ · KAIZEN</span><span>PROGRÈS EN CONTINU</span></div>
+  </div>
   <dl class="stats">
-    <div><dt>Réussites</dt><dd>{{ stats.total }}</dd></div>
-    <div><dt>Réelles</dt><dd>{{ stats.reelles }}</dd></div>
-    <div><dt>Imaginées</dt><dd>{{ stats.fictions }}</dd></div>
+    <div><dt>réussites au catalogue</dt><dd>{{ stats.total }}</dd></div>
+    <div><dt>innovations réelles</dt><dd>{{ stats.reelles }}</dd></div>
+    <div><dt>futurs imaginés</dt><dd>{{ stats.fictions }}</dd></div>
   </dl>
 </section>
-<h2>Trois salles</h2>
-<ul class="grille">
+<section id="salles" aria-labelledby="titre-salles">
+  <div class="section-titre">
+    <div>
+      <p class="eyebrow">Explorez le musée</p>
+      <h2 id="titre-salles">Trois salles, une même ambition.</h2>
+    </div>
+    <p>Des gestes simples aux grandes inventions : chaque progrès commence par prendre soin des personnes et du travail.</p>
+  </div>
+  <ul class="grille">
   {% for s in salles %}
-  <li class="carte {{ s.code }}">
+  <li class="carte carte-salle {{ s.code }}" data-numero="{{ '%02d'|format(loop.index) }}">
+    <div class="salle-entete">
+      <span class="salle-index">Salle / {{ '%02d'|format(loop.index) }}</span>
+      <span class="salle-pastille" aria-hidden="true"></span>
+    </div>
     <h3><a href="{{ url_for('museum.salle', code=s.code) }}">{{ s.nom }}</a></h3>
     <p>{{ s.description }}</p>
+    <a class="lien-carte" href="{{ url_for('museum.salle', code=s.code) }}">Entrer dans la salle <span aria-hidden="true">→</span></a>
   </li>
   {% endfor %}
-</ul>
+  </ul>
+</section>
 {% endblock %}

@@ -2,7 +2,10 @@
 {% block titre %}{{ invention.titre }} · Kaizen Museum{% endblock %}
 {% block contenu %}
 <article class="carte fiche {{ salle.code }}">
-  <p class="annee">{{ invention.annee }}{% if invention.fiction %} <span class="badge">Fiction</span>{% endif %}</p>
+  <div class="carte-meta">
+    <p class="annee">{{ invention.annee }}</p>
+    <span class="badge{% if invention.fiction %} badge-fiction{% endif %}">{% if invention.fiction %}Fiction · futur imaginé{% else %}Innovation réelle{% endif %}</span>
+  </div>
   <h1>{{ invention.titre }}</h1>
   <p>{{ invention.resume }}</p>
   <h2>Impact</h2>

@@ -1,7 +1,15 @@
 {% macro carte(i) %}
-<li class="carte {{ i.salle }}">
-  <p class="annee">{{ i.annee }}{% if i.fiction %} <span class="badge">Fiction</span>{% endif %}</p>
+{% set noms_salles = {'securite': 'Sécurité', 'qualite': 'Qualité', 'kaizen': 'Kaizen'} %}
+<li class="carte item-frise {{ i.salle }}{% if i.fiction %} fiction{% endif %}">
+  <div class="carte-meta">
+    <p class="annee">{{ i.annee }}</p>
+    <span class="badge{% if i.fiction %} badge-fiction{% endif %}">{% if i.fiction %}Fiction · futur imaginé{% else %}Innovation réelle{% endif %}</span>
+  </div>
   <h3><a href="{{ url_for('museum.detail', code=i.code) }}">{{ i.titre }}</a></h3>
   <p>{{ i.resume }}</p>
+  <div class="carte-bas">
+    <span class="salle-index">Salle {{ noms_salles.get(i.salle, i.salle) }}</span>
+    <a class="lien-carte" href="{{ url_for('museum.detail', code=i.code) }}" aria-label="Voir la fiche : {{ i.titre }}">Détails <span aria-hidden="true">→</span></a>
+  </div>
 </li>
 {% endmacro %}

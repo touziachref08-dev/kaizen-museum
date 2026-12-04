@@ -2,7 +2,10 @@
 {% from "_carte.html" import carte %}
 {% block titre %}{{ salle.nom }} · Kaizen Museum{% endblock %}
 {% block contenu %}
-<h1>Salle {{ salle.nom }}</h1>
-<p>{{ salle.description }}</p>
+<header class="page-entete">
+  <p class="sur">Parcours thématique</p>
+  <h1>Salle {{ salle.nom }}</h1>
+  <p>{{ salle.description }}</p>
+</header>
 <ul class="grille">{% for i in inventions %}{{ carte(i) }}{% endfor %}</ul>
 {% endblock %}

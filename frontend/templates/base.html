@@ -9,13 +9,20 @@
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="barre">
-    <a class="logo" href="{{ url_for('museum.accueil') }}"><span class="voyants" aria-hidden="true"><i></i><i></i><i></i></span> Kaizen Museum</a>
+    <a class="logo" href="{{ url_for('museum.accueil') }}">
+      <span class="logo-symbole" aria-hidden="true"><span class="voyants"><i></i><i></i><i></i></span></span>
+      <span class="logo-texte">Kaizen Museum<small>ARCHIVES DU PROGRÈS · 2046</small></span>
+    </a>
     <nav aria-label="Navigation principale">
-      <a href="{{ url_for('museum.frise') }}">Frise</a>
-      <a href="{{ url_for('museum.visite') }}">Visite guidée</a>
+      <a class="nav-lien" href="{{ url_for('museum.accueil') }}#salles">Les salles</a>
+      <a class="nav-lien" href="{{ url_for('museum.frise') }}">Frise <span aria-hidden="true">2006–2046</span></a>
+      <a class="nav-lien nav-visite" href="{{ url_for('museum.visite') }}">Visite guidée <span aria-hidden="true">→</span></a>
     </nav>
   </header>
   <main id="contenu">{% block contenu %}{% endblock %}</main>
-  <footer>Réussites de l'Humanité, 2006–2046. Les inventions marquées « Fiction » sont imaginées.</footer>
+  <footer>
+    <p><strong>KAIZEN MUSEUM</strong> · Archives du progrès, 2006–2046.</p>
+    <p>Les inventions futures sont des fictions clairement signalées.</p>
+  </footer>
 </body>
 </html>

@@ -2,24 +2,40 @@
 {% from "_carte.html" import carte %}
 {% block titre %}Frise · Kaizen Museum{% endblock %}
 {% block contenu %}
-<h1>La frise 2006–2046</h1>
-<form class="filtres" method="get" action="{{ url_for('museum.frise') }}">
-  <label for="q">Recherche</label>
-  <input id="q" name="q" type="search" maxlength="60" value="{{ texte }}">
-  <label for="salle">Salle</label>
-  <select id="salle" name="salle">
-    <option value="">Toutes</option>
-    {% for s in salles %}<option value="{{ s.code }}" {% if s.code == salle_active %}selected{% endif %}>{{ s.nom }}</option>{% endfor %}
-  </select>
-  <label for="annee">Année</label>
-  <select id="annee" name="annee">
-    <option value="">Toutes</option>
-    {% for annee in annees %}<option value="{{ annee }}" {% if annee == annee_active %}selected{% endif %}>{{ annee }}</option>{% endfor %}
-  </select>
-  <button class="bouton" type="submit">Filtrer</button>
-</form>
-<p role="status">{{ inventions|length }} résultat(s)</p>
-<ol class="frise">
+<header class="page-entete">
+  <p class="sur">Chronologie · 40 ans de progrès</p>
+  <h1>La frise 2006–2046</h1>
+  <p>Remontez les innovations réelles, puis découvrez des pistes imaginées pour le futur. Chaque projection fictive est signalée sans ambiguïté.</p>
+  <div class="frise-legende" aria-label="Légende de la frise">
+    <span>Innovation réelle</span>
+    <span class="legende-fiction">Fiction · futur imaginé</span>
+  </div>
+</header>
+<div class="filtres-conteneur">
+  <form class="filtres" method="get" action="{{ url_for('museum.frise') }}">
+    <div class="champ champ-recherche">
+      <label for="q">Rechercher une réussite</label>
+      <input id="q" name="q" type="search" maxlength="60" value="{{ texte }}" placeholder="Ex. sécurité, qualité…">
+    </div>
+    <div class="champ">
+      <label for="salle">Salle</label>
+      <select id="salle" name="salle">
+        <option value="">Toutes les salles</option>
+        {% for s in salles %}<option value="{{ s.code }}" {% if s.code == salle_active %}selected{% endif %}>{{ s.nom }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="champ">
+      <label for="annee">Année</label>
+      <select id="annee" name="annee">
+        <option value="">Toutes les années</option>
+        {% for annee in annees %}<option value="{{ annee }}" {% if annee == annee_active %}selected{% endif %}>{{ annee }}</option>{% endfor %}
+      </select>
+    </div>
+    <button class="bouton" type="submit">Appliquer les filtres <span aria-hidden="true">→</span></button>
+  </form>
+</div>
+<p class="resultats" role="status"><strong>{{ inventions|length }}</strong> réussite(s) dans les archives</p>
+<ol class="frise" aria-label="Inventions classées par année">
   {% for i in inventions %}{{ carte(i) }}{% else %}<li class="carte">Aucune réussite trouvée. Essayez un autre mot.</li>{% endfor %}
 </ol>
 {% endblock %}
