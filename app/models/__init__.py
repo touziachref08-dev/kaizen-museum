@@ -1,0 +1,1 @@
+"""Couche Modèle."""

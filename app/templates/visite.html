@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titre %}Visite guidée · Kaizen Museum{% endblock %}
+{% block contenu %}
+<section class="hero">
+  <h1>Visite guidée</h1>
+  <p>Avancez dans le temps, une réussite après l'autre, avec les flèches en bas de chaque fiche.</p>
+  <a class="bouton" href="{{ url_for('museum.detail', code=depart.code) }}">Départ en {{ depart.annee }}</a>
+</section>
+{% endblock %}

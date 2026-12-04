@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titre %}Page introuvable · Kaizen Museum{% endblock %}
+{% block contenu %}
+<section class="hero">
+  <h1>Ligne arrêtée : page introuvable</h1>
+  <p>Cette salle n'existe pas.</p>
+  <a class="bouton" href="{{ url_for('museum.accueil') }}">Revenir à l'accueil</a>
+</section>
+{% endblock %}

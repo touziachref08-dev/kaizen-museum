@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block contenu %}
+<section class="hero">
+  <p class="sur">Retour de 2046</p>
+  <h1>Le musée des réussites qui nous protègent</h1>
+  <p>Nous revenons du futur avec une certitude : les grands progrès naissent de petites améliorations répétées.</p>
+  <a class="bouton" href="{{ url_for('museum.visite') }}">Commencer la visite</a>
+  <dl class="stats">
+    <div><dt>Réussites</dt><dd>{{ stats.total }}</dd></div>
+    <div><dt>Réelles</dt><dd>{{ stats.reelles }}</dd></div>
+    <div><dt>Imaginées</dt><dd>{{ stats.fictions }}</dd></div>
+  </dl>
+</section>
+<h2>Trois salles</h2>
+<ul class="grille">
+  {% for s in salles %}
+  <li class="carte {{ s.code }}">
+    <h3><a href="{{ url_for('museum.salle', code=s.code) }}">{{ s.nom }}</a></h3>
+    <p>{{ s.description }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

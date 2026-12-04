@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Kaizen Museum{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="barre">
+    <a class="logo" href="{{ url_for('museum.accueil') }}"><span class="voyants" aria-hidden="true"><i></i><i></i><i></i></span> Kaizen Museum</a>
+    <nav aria-label="Navigation principale">
+      <a href="{{ url_for('museum.frise') }}">Frise</a>
+      <a href="{{ url_for('museum.visite') }}">Visite guidée</a>
+    </nav>
+  </header>
+  <main id="contenu">{% block contenu %}{% endblock %}</main>
+  <footer>Réussites de l'Humanité, 2006–2046. Les inventions marquées « Fiction » sont imaginées.</footer>
+</body>
+</html>

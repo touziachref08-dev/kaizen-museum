@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_carte.html" import carte %}
+{% block titre %}Frise · Kaizen Museum{% endblock %}
+{% block contenu %}
+<h1>La frise 2006–2046</h1>
+<form class="filtres" method="get" action="{{ url_for('museum.frise') }}">
+  <label for="q">Recherche</label>
+  <input id="q" name="q" type="search" maxlength="60" value="{{ texte }}">
+  <label for="salle">Salle</label>
+  <select id="salle" name="salle">
+    <option value="">Toutes</option>
+    {% for s in salles %}<option value="{{ s.code }}" {% if s.code == salle_active %}selected{% endif %}>{{ s.nom }}</option>{% endfor %}
+  </select>
+  <button class="bouton" type="submit">Filtrer</button>
+</form>
+<p role="status">{{ inventions|length }} résultat(s)</p>
+<ol class="frise">
+  {% for i in inventions %}{{ carte(i) }}{% else %}<li class="carte">Aucune réussite trouvée. Essayez un autre mot.</li>{% endfor %}
+</ol>
+{% endblock %}

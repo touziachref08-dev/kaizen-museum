@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titre %}{{ invention.titre }} · Kaizen Museum{% endblock %}
+{% block contenu %}
+<article class="carte fiche {{ salle.code }}">
+  <p class="annee">{{ invention.annee }}{% if invention.fiction %} <span class="badge">Fiction</span>{% endif %}</p>
+  <h1>{{ invention.titre }}</h1>
+  <p>{{ invention.resume }}</p>
+  <h2>Impact</h2>
+  <p>{{ invention.impact }}</p>
+  <p><a href="{{ url_for('museum.salle', code=salle.code) }}">Salle {{ salle.nom }}</a></p>
+</article>
+<nav class="parcours" aria-label="Parcours">
+  {% if precedente %}<a class="bouton" href="{{ url_for('museum.detail', code=precedente.code) }}">← {{ precedente.annee }}</a>{% endif %}
+  {% if suivante %}<a class="bouton" href="{{ url_for('museum.detail', code=suivante.code) }}">{{ suivante.annee }} →</a>{% endif %}
+</nav>
+{% endblock %}

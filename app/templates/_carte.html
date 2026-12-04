@@ -1,0 +1,7 @@
+{% macro carte(i) %}
+<li class="carte {{ i.salle }}">
+  <p class="annee">{{ i.annee }}{% if i.fiction %} <span class="badge">Fiction</span>{% endif %}</p>
+  <h3><a href="{{ url_for('museum.detail', code=i.code) }}">{{ i.titre }}</a></h3>
+  <p>{{ i.resume }}</p>
+</li>
+{% endmacro %}

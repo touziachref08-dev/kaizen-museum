@@ -1,0 +1,29 @@
+:root{--fond:#f3f4f1;--carte:#fff;--encre:#17191c;--doux:#50565e;--rouge:#c8102e;--vert:#12784a;--ambre:#a86200;--bleu:#1d4e89}
+@media (prefers-color-scheme:dark){:root{--fond:#111315;--carte:#1c1f23;--encre:#f1f2f0;--doux:#b6bcc4;--rouge:#ff6173;--vert:#4fce92;--ambre:#f2ac45;--bleu:#82b4f2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:1rem/1.6 system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--carte);padding:.5rem}
+.barre{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:1rem 5vw;background:var(--carte);border-bottom:4px solid var(--rouge)}
+.barre nav{display:flex;gap:1.5rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;text-decoration:none}
+.voyants{display:inline-flex;gap:3px}.voyants i{width:10px;height:10px;border-radius:50%;background:var(--rouge)}
+.voyants i:nth-child(2){background:var(--ambre)}.voyants i:nth-child(3){background:var(--vert)}
+main{max-width:68rem;margin:auto;padding:2rem 16px;min-height:70vh}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;letter-spacing:-.02em;margin:.3em 0}
+.hero{padding:2rem 0 3rem;max-width:46rem}
+.sur{color:var(--rouge);font-weight:700;margin:0}
+.bouton{display:inline-block;background:var(--encre);color:var(--fond);border:0;border-radius:4px;padding:.7rem 1.2rem;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.stats{display:flex;gap:2.5rem;margin-top:2rem}.stats dt{color:var(--doux)}.stats dd{margin:0;font-size:2rem;font-weight:800}
+.grille{list-style:none;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.carte{background:var(--carte);border-top:6px solid var(--doux);border-radius:6px;padding:1rem 1.25rem;box-shadow:0 2px 10px #0000001a}
+.carte.securite{border-color:var(--rouge)}.carte.qualite{border-color:var(--vert)}.carte.kaizen{border-color:var(--ambre)}
+.annee{font-weight:800;margin:0;color:var(--doux)}
+.badge{border:1px dashed currentColor;border-radius:3px;padding:0 .4rem;font-size:.8rem}
+.frise{list-style:none;padding:0 0 0 1.25rem;border-left:3px solid var(--doux);display:grid;gap:1rem}
+.filtres{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+input,select{font:inherit;padding:.6rem;border:1px solid var(--doux);border-radius:4px;background:var(--carte);color:var(--encre);max-width:100%}
+.parcours{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem}
+footer{padding:1.5rem 5vw;color:var(--doux);text-align:center}
+@media (max-width:32rem){.filtres{flex-direction:column;align-items:stretch}}
